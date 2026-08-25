@@ -44,6 +44,8 @@ class IoUring {
     std::uint16_t get_next_bgid_() noexcept;
 
     static constexpr io_uring invalid_ring_{.ring_fd = -1};
+
+    void rebind_buffer_groups_() noexcept;
 };
 
 } // namespace zportal

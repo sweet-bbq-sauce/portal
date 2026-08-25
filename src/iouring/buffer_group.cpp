@@ -89,3 +89,7 @@ zportal::BufferGroup::operator bool() const noexcept {
 }
 
 zportal::BufferGroup::BufferGroup(io_uring* ring) noexcept : ring_(ring) {}
+
+void zportal::BufferGroup::rebind(io_uring* ring) noexcept {
+    ring_ = ring;
+}

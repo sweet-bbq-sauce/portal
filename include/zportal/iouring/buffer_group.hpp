@@ -38,7 +38,7 @@ class BufferGroup {
     friend class IoUring;
     explicit BufferGroup(io_uring* ring) noexcept;
 
-    io_uring* const ring_;
+    io_uring* ring_;
     io_uring_buf_ring* br_;
     int mask_;
 
@@ -47,6 +47,8 @@ class BufferGroup {
 
     std::uint16_t bgid_, buffer_count_;
     std::uint32_t buffer_size_;
+
+    void rebind(io_uring* ring) noexcept;
 };
 
 }; // namespace zportal

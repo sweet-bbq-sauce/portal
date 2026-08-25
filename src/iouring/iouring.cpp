@@ -27,7 +27,10 @@ zportal::Result<zportal::IoUring> zportal::IoUring::create_queue(unsigned entrie
 
 zportal::IoUring::IoUring(IoUring&& other) noexcept
     : ring_(std::exchange(other.ring_, invalid_ring_)), buffer_groups_(std::move(other.buffer_groups_)),
-      next_bgid_(std::exchange(other.next_bgid_, 0)) {}
+      next_bgid_(std::exchange(other.next_bgid_, 0)) {
+    rebind_buffer_groups_();
+}
+
 zportal::IoUring& zportal::IoUring::operator=(IoUring&& other) noexcept {
     if (&other == this) {
         return *this;
@@ -37,6 +40,8 @@ zportal::IoUring& zportal::IoUring::operator=(IoUring&& other) noexcept {
     ring_ = std::exchange(other.ring_, invalid_ring_);
     buffer_groups_ = std::move(other.buffer_groups_);
     next_bgid_ = std::exchange(other.next_bgid_, 0);
+
+    rebind_buffer_groups_();
 
     return *this;
 }
@@ -211,4 +216,10 @@ zportal::Result<zportal::BufferGroup*> zportal::IoUring::get_buffer_group(std::u
 
 std::uint16_t zportal::IoUring::get_next_bgid_() noexcept {
     return next_bgid_++;
+}
+
+void zportal::IoUring::rebind_buffer_groups_() noexcept {
+    for (auto& buffer_group : buffer_groups_) {
+        buffer_group->rebind(&ring_);
+    }
 }
